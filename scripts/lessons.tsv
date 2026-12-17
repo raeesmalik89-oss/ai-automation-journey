@@ -1,0 +1,72 @@
+1	1	Python setup & virtual environments	Create the week folder, a venv and requirements.txt; commit a hello script.	weeks/week-01-python-for-automation
+2	1	Files: CSV and JSON	Script that converts a sample medicine price list CSV into clean JSON.	weeks/week-01-python-for-automation
+3	1	Calling web APIs with requests	Fetch one drug label from openFDA by brand name and print its warnings section.	weeks/week-01-python-for-automation
+4	1	Secrets & configuration	Move settings to .env, add .env.example and .gitignore; commit without secrets.	weeks/week-01-python-for-automation
+5	1	Errors, retries & logging	Add timeout, 3 retries and a log file to the fetcher.	weeks/week-01-python-for-automation
+6	1	Command-line tools	Finish the drug-label fetcher with --drug and --out options; write its README.	weeks/week-01-python-for-automation
+7	2	How LLMs work (enough to use them)	Notes file in your own words + first API call script.	weeks/week-02-llm-apis
+8	2	Prompt design	prompts/ folder with v1 and v2 of a summarise prompt; compare outputs.	weeks/week-02-llm-apis
+9	2	Structured output	Summariser returns validated JSON with fields uses/warnings/side_effects/source.	weeks/week-02-llm-apis
+10	2	Tool (function) calling	Give the model a get_drug_label tool that calls your Week 1 fetcher.	weeks/week-02-llm-apis
+11	2	Cost, limits & caching	Log tokens and cost per call; add a simple file cache.	weeks/week-02-llm-apis
+12	2	Evaluating answers	eval.md: 5 drugs, model output vs label, pass/fail with reasons.	weeks/week-02-llm-apis
+13	3	FastAPI basics	Hello API with a /health route.	weeks/week-03-apis-webhooks-deploy
+14	3	Webhooks	POST /intake that validates the body and echoes it back.	weeks/week-03-apis-webhooks-deploy
+15	3	Authentication with API keys	Require X-API-Key; reject others with 401.	weeks/week-03-apis-webhooks-deploy
+16	3	Add the LLM	/intake returns a category and confidence from the model.	weeks/week-03-apis-webhooks-deploy
+17	3	Docker	Dockerfile; run the API locally in Docker.	weeks/week-03-apis-webhooks-deploy
+18	3	Deploy to Render	Deploy; add the live URL and curl examples to README.	weeks/week-03-apis-webhooks-deploy
+19	4	n8n concepts & self-hosting	docker-compose.yml for n8n; first manual-trigger workflow.	weeks/week-04-n8n-workflows
+20	4	Triggers & schedules	Workflow that runs every morning and writes a timestamp to a sheet.	weeks/week-04-n8n-workflows
+21	4	Google Sheets & Gmail nodes	Read appointments from a sheet and send a test email.	weeks/week-04-n8n-workflows
+22	4	AI nodes in n8n	Generate the reminder text with the LLM node.	weeks/week-04-n8n-workflows
+23	4	Error handling	Add an error workflow that emails you with the failed row.	weeks/week-04-n8n-workflows
+24	4	Export, version & document	Commit the workflow JSON, diagram and demo link.	weeks/week-04-n8n-workflows
+25	5	Mapping a client process	process-map.md for a fictional clinic front desk.	weeks/week-05-business-automations
+26	5	CRM basics	Create contacts from form submissions automatically.	weeks/week-05-business-automations
+27	5	Messaging channels	Notes comparing channels + a working email step.	weeks/week-05-business-automations
+28	5	Chaining your API into n8n	Call /intake from n8n and route by category.	weeks/week-05-business-automations
+29	5	Monitoring an automation	Daily summary of processed leads.	weeks/week-05-business-automations
+30	5	Write the case study	case-study.md ready to paste into Upwork/Fiverr.	weeks/week-05-business-automations
+31	6	Embeddings	Embed 10 sentences and print the most similar pairs.	weeks/week-06-rag-embeddings
+32	6	Chunking documents	Chunk 50 drug labels into a JSONL file.	weeks/week-06-rag-embeddings
+33	6	Vector database: pgvector	Load chunks and embeddings into Postgres.	weeks/week-06-rag-embeddings
+34	6	Retrieval + generation	ask.py that answers with [source] citations.	weeks/week-06-rag-embeddings
+35	6	Refusing safely	Add a refusal when retrieval scores are low.	weeks/week-06-rag-embeddings
+36	6	Measuring retrieval	retrieval-eval.md with before/after numbers.	weeks/week-06-rag-embeddings
+37	7	Agent loop	Minimal agent loop with one tool.	weeks/week-07-ai-agents
+38	7	Multiple tools	Agent with label lookup + RAG search tools.	weeks/week-07-ai-agents
+39	7	Model Context Protocol (MCP)	Small MCP server that exposes the label tool.	weeks/week-07-ai-agents
+40	7	Guardrails	Block patient identifiers; refuse dosing advice.	weeks/week-07-ai-agents
+41	7	Human in the loop	Approval step before any note is saved as final.	weeks/week-07-ai-agents
+42	7	Tracing agent runs	JSON trace per run + a short write-up.	weeks/week-07-ai-agents
+43	8	Testing LLM apps	pytest suite with the model mocked.	weeks/week-08-llm-in-production
+44	8	Evals in CI	GitHub Actions workflow that runs evals.	weeks/week-08-llm-in-production
+45	8	Tracing & metrics	Traces for every question.	weeks/week-08-llm-in-production
+46	8	Cost control	Cost report per 100 questions.	weeks/week-08-llm-in-production
+47	8	Reliability	Fallback model + friendly error message.	weeks/week-08-llm-in-production
+48	8	Dashboard & write-up	Dashboard screenshot + README section.	weeks/week-08-llm-in-production
+49	9	Health IT landscape	Notes + a diagram of how data moves in a hospital.	weeks/week-09-health-data-fhir
+50	9	FHIR resources	Read 5 resources from the HAPI public test server.	weeks/week-09-health-data-fhir
+51	9	FHIR search	Fetch all medications for one test patient.	weeks/week-09-health-data-fhir
+52	9	Synthetic data with Synthea	Generate 20 synthetic patients.	weeks/week-09-health-data-fhir
+53	9	Clinical codes	Map codes in your summary to readable names.	weeks/week-09-health-data-fhir
+54	9	Clinician summary	Finish the FHIR patient summary project.	weeks/week-09-health-data-fhir
+55	10	HIPAA essentials	hipaa-notes.md in your own words.	weeks/week-10-privacy-compliance
+56	10	GDPR & Norway	gdpr-norway-notes.md.	weeks/week-10-privacy-compliance
+57	10	De-identification	Script that strips identifiers from a sample record.	weeks/week-10-privacy-compliance
+58	10	Security controls	Add an audit log to one earlier project.	weeks/week-10-privacy-compliance
+59	10	AI-specific risks	Prompt-injection tests for the Week 7 agent.	weeks/week-10-privacy-compliance
+60	10	Publish the kit	Commit checklist + page draft for your portfolio.	weeks/week-10-privacy-compliance
+61	11	Choosing your offers	offers.md with scope and price for each.	weeks/week-11-portfolio-and-selling
+62	11	Case study 1	case-studies/docbook.md	weeks/week-11-portfolio-and-selling
+63	11	Case study 2 & 3	Two more case studies.	weeks/week-11-portfolio-and-selling
+64	11	Upwork & Fiverr gigs	Gig texts committed; publish them.	weeks/week-11-portfolio-and-selling
+65	11	Norway & LinkedIn	Profiles updated; checklist ticked.	weeks/week-11-portfolio-and-selling
+66	11	Proposal template	proposal-template.md	weeks/week-11-portfolio-and-selling
+67	12	Design	design.md + diagram.	weeks/week-12-capstone-clinic-ai-assistant
+68	12	Tools over the DocBook API	Tool functions with tests.	weeks/week-12-capstone-clinic-ai-assistant
+69	12	Conversation & hand-over	Working chat in the terminal.	weeks/week-12-capstone-clinic-ai-assistant
+70	12	Automation	Workflow JSON committed.	weeks/week-12-capstone-clinic-ai-assistant
+71	12	Evals, tracing, hardening	CI evals green; checklist ticked.	weeks/week-12-capstone-clinic-ai-assistant
+72	12	Launch	v1.0 release tag on GitHub.	weeks/week-12-capstone-clinic-ai-assistant
