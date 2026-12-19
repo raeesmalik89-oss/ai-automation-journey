@@ -1,0 +1,32 @@
+[
+  {
+    "name":"Paracetamol",
+    "strength":"500 mg ",
+    "pack_size":20.0,
+    "price_pkr":95.0
+  },
+  {
+    "name":"Amoxicillin",
+    "strength":"250 mg",
+    "pack_size":12.0,
+    "price_pkr":310.5
+  },
+  {
+    "name":"Omeprazole ",
+    "strength":"20 mg",
+    "pack_size":14.0,
+    "price_pkr":null
+  },
+  {
+    "name":"Metformin",
+    "strength":"500 mg",
+    "pack_size":30.0,
+    "price_pkr":180.0
+  },
+  {
+    "name":"Cetirizine",
+    "strength":"10 mg",
+    "pack_size":10.0,
+    "price_pkr":120.0
+  }
+]
