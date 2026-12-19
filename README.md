@@ -10,7 +10,7 @@ Every lesson day ends with a commit: a short log in `daily/` and working code in
 
 | Week | Topic | Project | Status |
 |---|---|---|---|
-| 1 | [Python for Automation](weeks/week-01-python-for-automation/) | Drug-label fetcher | ⬜ Not started |
+| 1 | [Python for Automation](weeks/week-01-python-for-automation/) | Drug-label fetcher | 🟨 In progress |
 | 2 | [Large Language Model APIs](weeks/week-02-llm-apis/) | Drug-label summariser | ⬜ Not started |
 | 3 | [Your Own APIs, Webhooks & Deployment](weeks/week-03-apis-webhooks-deploy/) | Intake classifier API | ⬜ Not started |
 | 4 | [Workflow Automation with n8n](weeks/week-04-n8n-workflows/) | Clinic appointment reminder | ⬜ Not started |
