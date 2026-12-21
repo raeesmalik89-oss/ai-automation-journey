@@ -1,15 +1,24 @@
-"""Day 3: fetch one drug label from openFDA and print its warnings."""
-import requests
+"""Day 4: fetch one drug label from openFDA, with settings read from .env."""
+import os
 
-URL = "https://api.fda.gov/drug/label.json"
+import requests
+from dotenv import load_dotenv
+
+load_dotenv()  # copies the lines of .env into environment variables
+
+URL = os.getenv("OPENFDA_BASE_URL", "https://api.fda.gov/drug/label.json")
+API_KEY = os.getenv("OPENFDA_API_KEY", "")   # empty = no key, still works
 
 
 def fetch_label(brand: str) -> dict:
     params = {"search": f'openfda.brand_name:"{brand}"', "limit": 1}
+    if API_KEY:
+        params = {"api_key": API_KEY, **params}
     response = requests.get(URL, params=params, timeout=10)
     print("Status code:", response.status_code)
-    print("Final URL:", response.url)
-    response.raise_for_status()          # stops with an error on 4xx / 5xx
+    print("Using API key:", "yes" if API_KEY else "no")
+    if response.status_code != 200:
+        raise SystemExit(f"openFDA error {response.status_code} (URL hidden to protect the API key)")
     return response.json()["results"][0]
 
 
