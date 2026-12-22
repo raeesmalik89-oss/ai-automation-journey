@@ -10,3 +10,4 @@ node_modules/
 .n8n/
 # never commit real data
 data/private/
+logs/
